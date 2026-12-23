@@ -15,6 +15,9 @@ dependencies = [
     "requests"
 ]
 
+[project.entry-points."qtoggleserver.peripherals"]
+paradox-alarm = "qtoggleserver.paradox:ParadoxAlarm"
+
 [dependency-groups]
 dev = [
     "pre-commit",

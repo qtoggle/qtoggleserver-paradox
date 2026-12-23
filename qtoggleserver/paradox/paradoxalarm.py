@@ -30,7 +30,7 @@ class ParadoxAlarm(Peripheral):
         zones: list[int] | None = None,
         outputs: list[int] | None = None,
         remotes: list[int] | None = None,
-        remote_buttons: dict[str, str] | None = None,
+        remote_buttons: dict[str, list[str]] | None = None,
         remote_buttons_timeout: int = constants.DEFAULT_REMOTE_BUTTONS_TIMEOUT,
         serial_port: str | None = None,
         serial_baud: int = constants.DEFAULT_SERIAL_BAUD,
@@ -47,7 +47,7 @@ class ParadoxAlarm(Peripheral):
         self._zones: list[int] = zones or []
         self._outputs: list[int] = outputs or []
         self._remotes: list[int] = remotes or []
-        self._remote_buttons: dict[int, str] = {int(k): v for k, v in (remote_buttons or {}).items()}
+        self._remote_buttons: dict[int, list[str]] = {int(k): v for k, v in (remote_buttons or {}).items()}
         self._remote_buttons_timeout: int = remote_buttons_timeout
 
         self._serial_port: str | None = serial_port
@@ -396,7 +396,7 @@ class ParadoxAlarm(Peripheral):
     def get_remotes(self) -> Iterator[int]:
         return iter(self._remotes)
 
-    def get_remote_buttons(self) -> Mapping[int, str]:
+    def get_remote_buttons(self) -> Mapping[int, list[str]]:
         return MappingProxyType(self._remote_buttons)
 
     async def set_area_armed_mode(self, area: int, armed_mode: str) -> None:

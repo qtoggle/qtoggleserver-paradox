@@ -20,6 +20,7 @@ from .typing import Property
 
 class ParadoxAlarm(Peripheral):
     DISPLAY_NAME = "Paradox Alarm"
+    DESCRIPTION = "Controls a Paradox alarm through a serial port or an IP module."
 
     SUPERVISOR_LOOP_INTERVAL = 5
 

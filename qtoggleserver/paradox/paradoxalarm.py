@@ -23,6 +23,86 @@ class ParadoxAlarm(Peripheral):
 
     SUPERVISOR_LOOP_INTERVAL = 5
 
+    PARAMS = {
+        "serial_port": {
+            "display_name": "Serial Port",
+            "description": "The path of the serial device, such as /dev/ttyUSB0. Set either this or the IP host.",
+            "group": "Connection",
+            "order": 10,
+        },
+        "serial_baud": {"display_name": "Baud Rate", "min": 1, "group": "Connection", "order": 20},
+        "ip_host": {
+            "display_name": "IP Host",
+            "description": "The IP address or the host name of the IP module. Not used if there is a serial port.",
+            "group": "Connection",
+            "order": 30,
+        },
+        "ip_port": {"display_name": "IP Port", "min": 1, "max": 65535, "group": "Connection", "order": 40},
+        "ip_password": {
+            "display_name": "IP Password",
+            "description": "The password of the IP module.",
+            "sensitive": True,
+            "group": "Connection",
+            "order": 50,
+        },
+        "panel_password": {
+            "display_name": "Panel Password",
+            "description": "The PC password of the alarm panel.",
+            "sensitive": True,
+            "group": "Connection",
+            "order": 60,
+        },
+        "areas": {
+            "type": "list",
+            "display_name": "Areas",
+            "description": "The numbers of the areas in use.",
+            "items": {"type": "number", "integer": True, "min": 1},
+            "group": "Alarm",
+            "order": 110,
+        },
+        "zones": {
+            "type": "list",
+            "display_name": "Zones",
+            "description": "The numbers of the zones in use.",
+            "items": {"type": "number", "integer": True, "min": 1},
+            "group": "Alarm",
+            "order": 120,
+        },
+        "outputs": {
+            "type": "list",
+            "display_name": "Outputs",
+            "description": "The numbers of the outputs in use.",
+            "items": {"type": "number", "integer": True, "min": 1},
+            "group": "Alarm",
+            "order": 130,
+        },
+        "remotes": {
+            "type": "list",
+            "display_name": "Remotes",
+            "description": "The numbers of the remotes in use.",
+            "items": {"type": "number", "integer": True, "min": 1},
+            "group": "Alarm",
+            "order": 140,
+        },
+        "remote_buttons": {
+            "type": "object",
+            "display_name": "Remote Buttons",
+            "description": "The buttons that get a port, for each remote. Remote 0 stands for any remote.",
+            "keys": {"type": "string", "display_name": "Remote", "pattern": "^[0-9]+$"},
+            "values": {"type": "list", "display_name": "Buttons", "items": {"type": "string", "pattern": "^[a-z]$"}},
+            "group": "Alarm",
+            "order": 150,
+        },
+        "remote_buttons_timeout": {
+            "display_name": "Remote Buttons Timeout",
+            "description": "How long the port of a button stays true after the button is pressed.",
+            "unit": "milliseconds",
+            "min": 1,
+            "group": "Alarm",
+            "order": 160,
+        },
+    }
+
     logger = logging.getLogger(__name__)
 
     def __init__(

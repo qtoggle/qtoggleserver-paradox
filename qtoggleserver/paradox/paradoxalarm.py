@@ -19,6 +19,8 @@ from .typing import Property
 
 
 class ParadoxAlarm(Peripheral):
+    DISPLAY_NAME = "Paradox Alarm"
+
     SUPERVISOR_LOOP_INTERVAL = 5
 
     logger = logging.getLogger(__name__)

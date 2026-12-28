@@ -102,6 +102,20 @@ class ParadoxAlarm(Peripheral):
             "group": "Alarm",
             "order": 160,
         },
+        "ignored_troubles": {
+            "type": "list",
+            "display_name": "Ignored Troubles",
+            "description": "What should not turn on the System Trouble port, such as a battery that you don't use.",
+            "items": {
+                "type": "string",
+                "choices": [
+                    {"value": "battery", "display_name": "Low or Missing Battery"},
+                    {"value": "bell", "display_name": "Disconnected Bell"},
+                ],
+            },
+            "group": "Alarm",
+            "order": 170,
+        },
     }
 
     logger = logging.getLogger(__name__)
@@ -115,6 +129,7 @@ class ParadoxAlarm(Peripheral):
         remotes: list[int] | None = None,
         remote_buttons: dict[str, list[str]] | None = None,
         remote_buttons_timeout: int = constants.DEFAULT_REMOTE_BUTTONS_TIMEOUT,
+        ignored_troubles: list[str] | None = None,
         serial_port: str | None = None,
         serial_baud: int = constants.DEFAULT_SERIAL_BAUD,
         ip_host: str | None = None,
@@ -132,6 +147,7 @@ class ParadoxAlarm(Peripheral):
         self._remotes: list[int] = remotes or []
         self._remote_buttons: dict[int, list[str]] = {int(k): v for k, v in (remote_buttons or {}).items()}
         self._remote_buttons_timeout: int = remote_buttons_timeout
+        self._ignored_troubles: list[str] = ignored_troubles or []
 
         self._serial_port: str | None = serial_port
         self._serial_baud: int = serial_baud
@@ -238,7 +254,7 @@ class ParadoxAlarm(Peripheral):
         port_args += [{"driver": ZoneOpenPort, "zone": zone} for zone in self._zones]
         port_args += [{"driver": ZoneTamperPort, "zone": zone} for zone in self._zones]
         port_args += [{"driver": ZoneTroublePort, "zone": zone} for zone in self._zones]
-        port_args += [{"driver": SystemTroublePort}]
+        port_args += [{"driver": SystemTroublePort, "ignored_troubles": self._ignored_troubles}]
         port_args += [{"driver": WasAlarmZone}]
         port_args += [{"driver": NowAlarmZone}]
 

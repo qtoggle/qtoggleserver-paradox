@@ -16,7 +16,7 @@ class NowAlarmZone(ParadoxPort, metaclass=ABCMeta):
     async def read_value(self) -> NullablePortValue:
         paradox_alarm = self.get_peripheral()
         for zone in paradox_alarm.get_zones():
-            if paradox_alarm.get_property("zone", 1, "alarm"):
+            if paradox_alarm.get_property("zone", zone, "alarm"):
                 return zone
 
         return 0
